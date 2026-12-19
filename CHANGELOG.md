@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+### Changed
+- CI installs dependencies from `requirements.txt`, so CI tests the same versions users install
+- CI tests Python 3.11–3.14 and lints with ruff (syntax errors and pyflakes); GitHub Actions are pinned to commit SHAs
+- README: the test suite has 41 tests, not 37
+
+### Added
+- `SECURITY.md`: report vulnerabilities privately through GitHub
+
 ## [2.2.0] — 2026-11-10
 ### Changed
 - Dashboard AI summaries run on **Claude Opus 5.5** (`claude-opus-5-5`) at `low` effort. The forced `tool_choice` they relied on is rejected by Opus 5.5, so the `{root_cause, action}` shape now comes from structured outputs (`output_config.format`). Measured on a failing-state prompt: $0.0031 per summary vs $0.0086 on Opus 4.7 with the forced tool, with a sharper answer
