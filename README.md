@@ -4,7 +4,7 @@
 
 **Real-time terminal monitoring dashboard for Dell PowerProtect Data Manager — the `nsrwatch` equivalent for PPDM**
 
-[![Version](https://img.shields.io/badge/version-2.2.0-6366f1?style=flat-square)](https://github.com/Moodswing9/ppdm-watch/releases)
+[![Version](https://img.shields.io/badge/version-2.3.0-6366f1?style=flat-square)](https://github.com/Moodswing9/ppdm-watch/releases)
 [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/Moodswing9/ppdm-watch/ci.yml?branch=master&style=flat-square&label=CI)](https://github.com/Moodswing9/ppdm-watch/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.8%2B-3b82f6?style=flat-square)](#requirements)
@@ -156,7 +156,7 @@ python ppdmwatch.py \
 ppdm-watch/
 ├── ppdmwatch.py          # Main application — TUI, daemon, API client
 ├── tests/
-│   └── test_core.py      # Pytest suite — 41 unit tests for core logic
+│   └── test_core.py      # Pytest suite — 42 unit tests for core logic
 ├── ppdmwatch.service     # systemd unit file for Linux deployments
 ├── install.sh            # One-shot Linux installer (venv, user, credentials, service)
 ├── requirements.txt      # requests, urllib3 (+ optional anthropic)
