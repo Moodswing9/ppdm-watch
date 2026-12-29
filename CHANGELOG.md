@@ -1,12 +1,15 @@
 # Changelog
 
 ## [Unreleased]
+
+## [2.3.0] — 2026-12-29
 ### Changed
 - **`--mcp` bridge mode works with mcp 2.x.** The bridge now imports `MCPServer` (mcp 2.x) and falls back to `FastMCP` (mcp 1.x), so the requirement is `mcp>=1.0.0,<3`. Existing installs on mcp 1.x keep working. mcp 1.x has had no release since 1.30.0 (Sep 2026), so fixes now land on 2.x
 - CI also runs the tests on mcp 1.x, and a new test checks that the bridge can register a tool on the installed mcp
 - CI installs dependencies from `requirements.txt`, so CI tests the same versions users install
 - CI tests Python 3.11–3.14 and lints with ruff (syntax errors and pyflakes); GitHub Actions are pinned to commit SHAs
-- README: the test suite has 41 tests, not 37
+- README: the test suite has 42 tests (it said 37)
+- Requirements raised: `anthropic>=2.25.0`, `urllib3>=2.8.1`
 
 ### Added
 - `SECURITY.md`: report vulnerabilities privately through GitHub
