@@ -467,13 +467,14 @@ def test_summarize_reads_json_after_a_thinking_block():
 def test_summarize_returns_none_on_refusal():
     result, _ = _summarize_with(_reply(stop_reason="refusal"))
     assert result is None
-# ── MCP bridge import (regression: mcp 2.x renamed FastMCP) ────────────────────
+# ── MCP bridge import (mcp 1.x FastMCP and 2.x MCPServer) ──────────────────────
 
 def test_mcp_bridge_loads_with_the_installed_mcp():
     """If mcp is installed, the bridge must import; otherwise --mcp fails at runtime.
 
     The import sits in a try/except, so without this test an incompatible mcp
     (2.x renamed FastMCP to MCPServer) would only switch the bridge off silently.
+    CI runs this with mcp 2.x (requirements.txt) and in a separate job with 1.x.
     """
     import importlib.util
     import pytest
@@ -481,3 +482,22 @@ def test_mcp_bridge_loads_with_the_installed_mcp():
         pytest.skip("mcp not installed")
     import ppdmwatch
     assert ppdmwatch._MCP_AVAILABLE, ppdmwatch._MCP_IMPORT_ERROR
+
+
+def test_mcp_bridge_registers_tools_with_the_installed_mcp():
+    """The API the bridge uses (name, @tool(), list_tools) must work on this mcp."""
+    import asyncio
+    import importlib.util
+    import pytest
+    if importlib.util.find_spec("mcp") is None:
+        pytest.skip("mcp not installed")
+    import ppdmwatch
+    server = ppdmwatch._MCPServer("ppdm-watch")
+
+    @server.tool()
+    def ping() -> str:
+        """Return pong."""
+        return "pong"
+
+    names = [t.name for t in asyncio.run(server.list_tools())]
+    assert names == ["ping"]
